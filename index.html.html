@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d9efff">
+<title>A Little Birthday Surprise</title>
+<style>
+:root{--blue:#dff2ff;--deep:#477da7;--pink:#ffdce9;--ink:#36536b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:linear-gradient(145deg,#e8f6ff,#fff0f6);overflow-x:hidden}
+main{min-height:100svh;display:grid;place-items:center;padding:22px}
+.page{display:none;width:min(100%,520px);text-align:center;padding:32px 22px;border:1px solid #ffffffb8;border-radius:28px;background:#ffffffc9;box-shadow:0 14px 45px #6289a522;backdrop-filter:blur(8px);animation:fade .55s ease}
+.page.active{display:block}
+h1{font-size:clamp(2rem,8vw,3.1rem);margin:8px 0 12px;color:#477da7}
+h2{font-size:clamp(1.55rem,6vw,2.2rem);color:#5687ad}
+p{font-size:1.08rem;line-height:1.65}
+button{border:0;border-radius:999px;padding:13px 23px;margin:8px;font-size:1rem;font-weight:700;cursor:pointer;touch-action:manipulation;background:#8fc8ed;color:#183d59;box-shadow:0 5px 15px #6c9fc333}
+button.secondary{background:#ffe0eb;color:#854d66}
+button:focus-visible{outline:3px solid #36536b;outline-offset:3px}
+.small{font-size:.95rem;color:#6c879a}
+.gift{font-size:3.5rem;margin:12px}
+#flowers{font-size:2rem;line-height:1.8;letter-spacing:7px;margin:12px 0}
+#compliment{min-height:110px;display:grid;place-items:center;font-size:1.45rem;color:#bb648b}
+#timer{font-size:2.5rem;font-weight:bold;color:#bb648b}
+.heart{font-size:3.2rem;animation:pulse 1.1s infinite}
+#final{background:linear-gradient(145deg,#e4f4ff,#ffe8f1)}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+@media(max-width:380px){.page{padding:26px 16px}button{padding:12px 19px}}
+</style>
+</head>
+<body>
+<main>
+<section class="page active" id="welcome">
+  <div class="gift">🎂</div>
+  <h1>Happy Birthday!</h1>
+  <p>May Allah bless you with happiness, good health, peace, and endless barakah. 🤍</p>
+  <p class="small">A little surprise is waiting for you…</p>
+  <button id="giftBtn">Click for your gift 🎁</button>
+  <p id="clickText" class="small" aria-live="polite"></p>
+</section>
+
+<section class="page" id="complimentPage">
+  <div class="gift">🌷✨</div>
+  <h2>A little reminder…</h2>
+  <div id="compliment">You are the prettiest girl ever, to me. 💗</div>
+  <div id="timer">7</div>
+  <p class="small">Keep being wonderfully you.</p>
+</section>
+
+<section class="page" id="returnGift">
+  <div class="gift">🎀</div>
+  <h2>Now, I need a return gift!</h2>
+  <p>Ready for the return gift?</p>
+  <button id="returnYes">YES 💗</button>
+  <button class="secondary" id="returnNo">NO 🙈</button>
+  <p id="returnReply" class="small" aria-live="polite"></p>
+</section>
+
+<section class="page" id="story">
+  <div id="flowers">🩵🌸🪻🌷💠🌼🩵</div>
+  <h2>A tiny question…</h2>
+  <p>Will you be the special person in this little story of my life? ❤️</p>
+  <p>I don't know what the future holds, but I'd love to create beautiful memories with you. 🥹💗</p>
+  <h2>Will You Be Mine? 🫶</h2>
+  <button id="storyYes">YES ❤️</button>
+  <button class="secondary" id="storyNo">NO 🙈</button>
+  <p id="storyReply" class="small" aria-live="polite"></p>
+</section>
+
+<section class="page" id="final">
+  <div id="flowers">🌸🩵🌷💐🪻🌼🌸</div>
+  <div class="heart">💗</div>
+  <h1>I love you.</h1>
+  <p>Thank you for being part of this little surprise. Wishing you a beautiful year ahead. ✨</p>
+  <p class="small">Happy Birthday! 🤍</p>
+</section>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function show(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+let clicks=0;
+document.getElementById('giftBtn').addEventListener('click',()=>{
+  clicks++;
+  const out=document.getElementById('clickText');
+  if(clicks<5) out.textContent=`A little more… click ${5-clicks} more time${5-clicks===1?'':'s'}! 🎁`;
+  else if(clicks<8) out.textContent=`Almost there! Just ${8-clicks} more! ✨`;
+  else startCompliment();
+});
+let timerInterval;
+function startCompliment(){
+  show('complimentPage');let n=7;document.getElementById('timer').textContent=n;
+  timerInterval=setInterval(()=>{n--;document.getElementById('timer').textContent=n;
+    if(n<=0){clearInterval(timerInterval);show('returnGift');}
+  },1000);
+}
+document.getElementById('returnYes').addEventListener('click',()=>show('story'));
+document.getElementById('returnNo').addEventListener('click',()=>{
+  document.getElementById('returnReply').textContent="That's completely okay. You can choose YES whenever you're ready, or leave the surprise here. 🤍";
+});
+document.getElementById('storyYes').addEventListener('click',()=>show('final'));
+document.getElementById('storyNo').addEventListener('click',()=>{
+  document.getElementById('storyReply').textContent="No pressure at all — thank you for being honest. I hope your birthday is wonderful. 🤍";
+});
+</script>
+</body>
+</html>
